@@ -1,0 +1,23 @@
+%% CardOps 4.0 — Estados de una propuesta (ProposalStatus)
+stateDiagram-v2
+    [*] --> pendingApproval: preview_* crea la propuesta
+    pendingApproval --> blocked: guardrail o liquidez
+    pendingApproval --> rejected: el usuario rechaza
+    pendingApproval --> awaiting_2fa: el usuario autoriza
+    awaiting_2fa --> executing: Belo acepta la confirmación
+    awaiting_2fa --> uncertain: sin respuesta o timeout
+    executing --> confirmed: receipt válido
+    executing --> failed: Belo rechaza
+    uncertain --> confirmed: reconciliación exitosa
+    uncertain --> failed: reconciliación fallida
+    awaiting_2fa --> expired: aprobación vencida
+    confirmed --> [*]
+    failed --> [*]
+    rejected --> [*]
+    blocked --> [*]
+    expired --> [*]
+
+    note right of awaiting_2fa
+        El agente no puede resolver este estado:
+        requiere aprobación humana en Belo.
+    end note

@@ -1,0 +1,34 @@
+%% CardOps 4.0 — Camino del dinero: preparar, autorizar, ejecutar, verificar
+sequenceDiagram
+    autonumber
+    actor U as Usuario
+    participant APP as App Expo
+    participant A as CardOpsAgent (DO)
+    participant E as Motor determinista
+    participant M as MCP Belo
+    participant B as 2FA Belo
+
+    U->>APP: "Pasa 40.000 ARGt a USDT"
+    APP->>A: POST /api/agent/chat
+    A->>E: intentRouter + liquidez + guardrails
+    alt Guardrail o liquidez insuficiente
+        E-->>A: bloqueado + monto seguro
+        A-->>APP: tarjeta guardrail_block
+        APP-->>U: explicación + editar monto
+    else Operación viable
+        A->>M: belo_preview_swap
+        M-->>A: cotización, comisión, mínimo
+        A-->>APP: propuesta inmutable
+        APP-->>U: hoja de revisión (montos, destino, reserva)
+        U->>APP: Autorizar
+        APP->>A: POST /api/operations/:id/authorize
+        A->>M: belo_confirm_swap
+        M->>B: solicitud de aprobación 2FA
+        B-->>U: aprobar en la app de Belo
+        U->>APP: "Ya aprobé, verificar"
+        APP->>A: POST /api/operations/:id/verify
+        A->>M: belo_get_transaction
+        M-->>A: receipt real
+        A-->>APP: comprobante + saldos
+        APP-->>U: operación confirmada
+    end

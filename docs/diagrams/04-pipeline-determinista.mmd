@@ -1,0 +1,25 @@
+%% CardOps 4.0 — Pipeline determinista de un turno
+flowchart TD
+    MSG["Mensaje de chat o voz"] --> STT{"¿Es voz?"}
+    STT -->|"sí"| ASR["STT<br/>nova-3 → whisper-v3-turbo"]
+    STT -->|"no"| IR
+    ASR --> IR["Intent Router<br/>12 intenciones · 0 tokens"]
+    IR --> SEL["Selección de herramientas<br/>según intención"]
+    SEL --> LLM["LLM con tool-calling<br/>gpt-oss-120b → gemma"]
+    LLM --> TOOLS["Tools semánticas<br/>sin confirm_*"]
+    TOOLS --> ENG["Motor de liquidez<br/>y planificación"]
+    ENG --> GR{"Guardrails"}
+    GR -->|"pasa"| PROP["Propuesta inmutable"]
+    GR -->|"bloquea"| BLOCK["Explicación + monto seguro"]
+    PROP --> SYN["Síntesis de respuesta"]
+    BLOCK --> SYN
+    SYN --> POST["Guardrail post-LLM<br/>anti-alucinación"]
+    POST --> TTS{"¿Es voz?"}
+    TTS -->|"sí"| VOICE["TTS aura-2-es"]
+    TTS -->|"no"| OUT["Respuesta + tarjeta embebida"]
+    VOICE --> OUT
+
+    classDef det fill:#e4e4e7,stroke:#71717a,color:#18181b
+    classDef ai fill:#18181b,stroke:#18181b,color:#fafafa
+    class IR,SEL,ENG,GR,POST,TOOLS det
+    class LLM,ASR,VOICE ai

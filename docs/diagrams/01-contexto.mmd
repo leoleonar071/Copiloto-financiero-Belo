@@ -1,0 +1,17 @@
+%% CardOps 4.0 — Vista de contexto (C4 nivel 1)
+flowchart LR
+    U["Usuario"] -->|"chat y voz"| APP["App Expo<br/>React Native + TypeScript"]
+    APP -->|"HTTPS / JSON + token"| W["Cloudflare Worker<br/>Hono + Agent"]
+    W --> DO[("Durable Object<br/>SQLite por cuenta")]
+    W --> AI["Workers AI<br/>LLM · STT · TTS"]
+    W --> MCP["Belo MCP<br/>18 herramientas"]
+    W --> SRCH["Serper<br/>ofertas en vivo"]
+    MCP --> BELO[("Belo<br/>saldos · vaults · pagos")]
+    GH["GitHub Actions<br/>CI"] -.->|"typecheck + tests"| W
+
+    classDef ext fill:#f4f4f5,stroke:#a1a1aa,color:#18181b
+    classDef core fill:#18181b,stroke:#18181b,color:#fafafa
+    classDef data fill:#e4e4e7,stroke:#71717a,color:#18181b
+    class U,SRCH,GH ext
+    class W,AI,MCP core
+    class DO,BELO data

@@ -1,0 +1,40 @@
+%% CardOps 4.0 — Despliegue
+flowchart TB
+    subgraph DEV["Desarrollo local"]
+        APPDEV["Expo<br/>npx expo start"]
+        WDEV["wrangler dev<br/>:8787"]
+    end
+
+    subgraph GH["GitHub"]
+        REPO["Repositorio público<br/>(solo evaluación)"]
+        CI["Actions<br/>typecheck + tests"]
+    end
+
+    subgraph CF["Cloudflare"]
+        WRK["Worker<br/>src/edgeWorker.ts"]
+        AGENT["Durable Object<br/>CardOpsAgent"]
+        SQL[("SQLite por cuenta")]
+        AI["Workers AI<br/>LLM · STT · TTS"]
+        SEC["Secrets<br/>BELO_MCP_AUTH_TOKEN<br/>CARDOPS_API_TOKEN<br/>SERPER_API_KEY"]
+    end
+
+    subgraph BELO["Belo"]
+        MCP["MCP<br/>18 herramientas"]
+        OAUTH["OAuth PKCE + 2FA"]
+    end
+
+    REPO --> CI
+    CI -->|"deploy"| WRK
+    APPDEV --> WDEV
+    WDEV --> MCP
+    WRK --> AGENT
+    AGENT --> SQL
+    WRK --> AI
+    WRK --> MCP
+    WRK --> OAUTH
+    SEC -.->|"env"| WRK
+
+    classDef cf fill:#18181b,stroke:#18181b,color:#fafafa
+    classDef data fill:#e4e4e7,stroke:#71717a,color:#18181b
+    class WRK,AGENT,AI cf
+    class SQL,SEC data

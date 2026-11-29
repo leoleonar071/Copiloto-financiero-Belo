@@ -1,0 +1,20 @@
+# CardOps 4.0 — Cloudflare Worker Local Secrets (.dev.vars)
+# Copia este archivo a `backend/.dev.vars` y completa tus credenciales reales.
+# NUNCA subas `.dev.vars` a git.
+
+# 1. Conexión al servidor MCP remoto de Belo (HTTPS Streamable HTTP o SSE)
+BELO_MCP_URL="https://mcp.belo.app/mcp"
+BELO_MCP_AUTH_TOKEN="REEMPLAZAR_CON_TU_TOKEN_BELO_MCP"
+
+# 2. Token de sesión para autenticar tu app Expo contra este Worker
+# (Si se deja vacío en localhost dev, usa la cuenta single-tenant local "belo-primary")
+CARDOPS_API_TOKEN="cardops-dev-local-token"
+
+# 3. Topes duros de seguridad (en dólares decimales)
+# - MAX_AI_BUDGET_USD: corta llamadas al LLM si el gasto acumulado alcanza US$ 1.00
+# - MAX_LIVE_OPERATION_USD: tope máximo permitido por operación en modo Belo Live (ej. "1.00" para pruebas reales seguras, sube a "50.00" si deseas probar montos mayores)
+MAX_AI_BUDGET_USD="1.00"
+MAX_LIVE_OPERATION_USD="1.00"
+
+# 4. Búsqueda en vivo de ofertas (Serper.dev Google Shopping + Search API)
+SERPER_API_KEY="REEMPLAZAR_CON_TU_SERPER_API_KEY"

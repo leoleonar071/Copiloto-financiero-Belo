@@ -1,0 +1,33 @@
+# Aviso de terceros y marcas
+
+CardOps 4.0 — Copyright (c) 2026 Leonardo Aldoradin. Todos los derechos
+reservados. Ver [LICENSE](LICENSE).
+
+## Proyecto independiente
+
+CardOps es un proyecto independiente desarrollado para el hackathon
+30X × Makers — Belo: banca agéntica. No está afiliado, patrocinado ni
+respaldado por Belo. El uso de la API y del MCP de Belo se realiza a través
+de las credenciales del propio usuario y está sujeto a los términos de Belo.
+
+## Marcas
+
+- **Belo** y sus marcas asociadas son propiedad de sus respectivos titulares.
+- **Expo**, **React Native**, **Cloudflare**, **Workers**, **Durable Objects**
+  y **Workers AI** son marcas de sus respectivos titulares.
+- Cualquier otra marca mencionada pertenece a sus dueños.
+
+Este repositorio no otorga licencia alguna sobre dichas marcas.
+
+## Componentes de terceros
+
+El proyecto utiliza dependencias de código abierto (Expo, React Native,
+Cloudflare Workers, Agents SDK, Hono, Zod, Vitest, Jest, entre otras), cada
+una bajo su propia licencia. Esas licencias se aplican a esas dependencias,
+no al código original de CardOps. Consulta `package.json` y
+`backend/package.json` para el inventario de dependencias.
+
+## Datos
+
+Los datos del **Modo Demo** son ficticios y se incluyen solo con fines de
+demostración. Ningún dato de usuario real se distribuye con este repositorio.

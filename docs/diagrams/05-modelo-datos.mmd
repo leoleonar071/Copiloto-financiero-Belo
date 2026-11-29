@@ -1,0 +1,85 @@
+%% CardOps 4.0 — Modelo de datos del Durable Object (SQLite por cuenta)
+erDiagram
+    PROPOSALS {
+        TEXT id PK
+        TEXT account_id
+        TEXT kind
+        TEXT status
+        TEXT belo_tx_id
+        TEXT approval_url
+        TEXT created_at_iso
+    }
+
+    IDEMPOTENCY_RECORDS {
+        TEXT key PK
+        TEXT proposal_id
+        TEXT operation
+        TEXT created_at_iso
+    }
+
+    AI_BUDGET_LEDGER {
+        INTEGER id PK
+        TEXT spent_usd
+        INTEGER prompt_tokens
+        INTEGER completion_tokens
+    }
+
+    PIX_RECIPIENT_CACHE {
+        TEXT key PK
+        TEXT holder_name
+        TEXT payload_json
+        TEXT expires_at_iso
+    }
+
+    ACCOUNT_FLAGS {
+        TEXT key PK
+        TEXT value_json
+        TEXT updated_at_iso
+    }
+
+    AUDIT_EVENTS {
+        TEXT id PK
+        TEXT account_id
+        TEXT event_type
+        TEXT payload_json
+        TEXT created_at_iso
+    }
+
+    OFFER_SEARCH_CACHE {
+        TEXT key PK
+        TEXT payload_json
+        TEXT expires_at_iso
+    }
+
+    FINANCIAL_PROFILE {
+        TEXT account_id PK
+        TEXT occupation
+        TEXT work_modality
+        TEXT income_stability
+        TEXT pay_frequency
+        INTEGER preferred_emergency_reserve_cents
+        TEXT source
+        TEXT confirmation_status
+        TEXT valid_until_iso
+    }
+
+    FINANCIAL_CASHFLOW_ITEMS {
+        TEXT item_id PK
+        TEXT account_id
+        TEXT item_type
+        TEXT amount_decimal
+        TEXT currency
+        TEXT cadence
+        TEXT next_date_iso
+        TEXT source
+        TEXT valid_until_iso
+    }
+
+    BELO_TX_ANALYTICS_CACHE {
+        TEXT account_id PK
+        INTEGER window_days
+        INTEGER tx_count
+        TEXT history_completeness
+        TEXT metrics_json
+        TEXT expires_at_iso
+    }
